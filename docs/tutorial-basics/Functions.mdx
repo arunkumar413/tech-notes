@@ -1,0 +1,121 @@
+---
+sidebar_label: Functions
+sidebar_position: 5
+---
+
+
+# Functions
+
+functions in swift are declared using the `func` key word.
+
+
+### Function without parameter and return value
+
+```swift
+func greet(){
+    print("Hello, world")
+}
+
+greet() // Call the function
+```
+
+### Function with a single parameter
+
+```swift
+func greet(name:String){
+    print("Hello, \(name)")
+}
+
+greet(name:"Arun") // Call the function by passing the parameters
+```
+
+### Function with multiple parameters and return a value
+
+```swift
+func addNumbers(num1:Int,num2:Int)->Int{
+    let result = num1+num2
+    return result
+}
+
+let res = addNumbers(num1:10,num2:20)
+print(res)
+
+```
+
+### Function with multiple return values
+
+```swift
+func getStartAndEndVals(arr:[Int])->(statVal:Int,endVal:Int){
+    return (arr[0],arr[arr.count-1]);
+}
+
+let nums:[Int] = [1,2,3,4,5,6];
+
+let vals = getStartAndEndVals(arr:nums)
+print(vals)
+```
+
+### Function with a default parameter value
+
+```swift
+func selectCountry(country:String = "India", code:String = "+91"){
+    print(country)
+    print(code)
+}
+```
+
+### Asynchronous function
+
+```swift
+func getPosts() async throws -> [Post] {
+
+    let url = URL(string: "https://jsonplaceholder.typicode.com/posts")!
+    let (data, _) = try await URLSession.shared.data(from: url)
+    let posts = try JSONDecoder().decode([Post].self, from: data)
+
+    return posts
+}
+
+let posts = try await getPosts()
+
+for post in posts {
+    print(post.title)
+}
+
+```
+
+### Asynchrounous functions with error handling
+
+
+```swift
+enum MathError: Error {
+    case divisionByZero
+}
+
+// Called function
+func divide(a: Int, b: Int) async throws -> Int {
+
+    // Simulate an asynchronous operation of 2 seconds
+    try await Task.sleep(for: .seconds(2))
+
+    if b == 0 {
+        throw MathError.divisionByZero
+    }
+
+    return a / b
+}
+
+// Calling function
+func calculate() async {
+
+    do {
+        let result = try await divide(a: 10, b: 2)
+        print(result)
+
+    } catch {
+        print("Error: \(error)")
+    }
+}
+
+// Start execution
+await calculate()

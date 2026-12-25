@@ -1,0 +1,38 @@
+---
+sidebar_position: 3
+sidebar_label: Arrays
+---
+
+# Arrays
+
+```swift
+var fruits: [String] = ["Apple", "Banana", "Cherry"] // Array of Strings
+var numbers: [Int] = [1, 2, 3, 4, 5] // Array of Integers
+
+var mixedArray: [Any] = ["Hello", 42, 3.14, true] // Array of Any type
+
+var array1 = [1, 2, 3, 4, 5] // Array of Integers without type annotation
+
+print(fruits) // prints the array of fruits
+print(fruits[0]) // prints the first element of the array
+
+fruits.append("Mango") // adding an element to the array
+fruits.remove(at: 1) // removing an element from the array
+fruits.insert("Orange", at: 1) // inserting an element at a specific index
+
+let fruitCount = fruits.count // getting the count of elements in the array
+let isFruitsEmpty = fruits.isEmpty // checking if the array is empty
+```
+
+### Loop through an array
+
+```swift
+for fruit in fruits {
+    print(fruit) // prints each fruit in the array
+}
+
+for (index, fruit) in fruits.enumerated() {
+    print("Fruit at index \(index): \(fruit)") // prints each fruit with its index
+}
+
+```

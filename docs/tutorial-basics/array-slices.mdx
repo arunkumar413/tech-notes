@@ -1,0 +1,38 @@
+---
+sidebar_position: 4
+sidebar_label: Array slices
+---
+
+# Array slices
+
+A slice is a view into the portial of an array. Slices are created from an array and they respect the indexes of the original array from which they're created
+
+
+```swift
+var fruits: [String] = ["Apple", "Banana", "Cherry"] // Array of Strings
+
+let slice = fruits[1...2] // slice from index 1 to to index 2. Both indices 1 and 2 are included
+
+
+let numbers: [Int]= [5,7,8,0,10]
+
+let numbersSlice1 = numbers[2...] // creating a slice from index 2 to the end
+let numbersSlice2 = numbers[...2] // creating a slice from the start to index 2
+let numbersSlice3 = numbers[1..<4] // creating a slice from index 1 to 3 (4 is not included)
+let numbersSlice4 = numbers[1...3] // creating a slice from index 1 to 3 (3 is included)
+```
+:::warning
+
+As slices are a view into the portion of an arry the index of the slices ( `numbersSlice1` , `numbersSlice3` in the above code) doesn't necessarily start at 0.
+So, trying to access `numbersSlice1[0]` or `numbersSlice3[0]` will throw an error.
+
+:::
+
+### Convert a slice to an array
+
+Array slices by default preserve the indices of the original array from which they're created.
+To make the slice index start from zero we can convert the slice to an array using the Array function
+
+```swift
+let numbersSlice1Arr = Array(numbersSlice1)
+```
