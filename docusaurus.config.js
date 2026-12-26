@@ -20,14 +20,14 @@ const config = {
   },
 
   // Set the production url of your site here
-  url: 'https://your-docusaurus-site.example.com',
+  url: 'https://arunkumar413.github.io',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/',
+  baseUrl: '/tech-notes/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'TechNotes', // Usually your GitHub org/user name.
+  organizationName: 'arunkumar413', // Usually your GitHub org/user name.
   projectName: 'tech-notes', // Usually your repo name.
 
   onBrokenLinks: 'throw',
